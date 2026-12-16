@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>be U. Nail &amp; Bauty Clinic — Hair &amp; Beauty, Dublin</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#161616;--card:#222;--line:#333;--text:#f4f4f4;--sub:#bbb;--gold:#d4af37;--gold2:#f0c850;--amber:#e0862a;--red:#c0392b}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  nav{position:fixed;top:0;width:100%;background:rgba(22,22,22,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:100;padding:.9rem 0}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+  .navrow{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-size:1.35rem;font-weight:700;color:var(--gold)}
+  .navlinks{display:flex;gap:1.6rem;list-style:none}
+  .navlinks a{color:var(--sub);transition:color .2s}.navlinks a:hover{color:var(--gold)}
+  .hero{min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 1.25rem 3rem;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200') center/cover,#1a1a1a}
+  .hero h1{font-size:clamp(2rem,5vw,3.4rem);color:var(--gold);margin-bottom:.8rem}
+  .hero p{font-size:1.2rem;color:var(--sub);margin-bottom:1.4rem}
+  .rating-row{display:inline-flex;align-items:center;gap:.45rem;background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.45);color:var(--gold2);padding:.35rem .9rem;border-radius:999px;font-size:.9rem;font-weight:600;margin-bottom:1.6rem}
+  .btn{display:inline-block;padding:.9rem 2.2rem;background:var(--gold);color:#161616;border:none;border-radius:6px;font-weight:600;font-size:1rem;cursor:pointer;transition:all .2s}
+  .btn:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 20px rgba(212,175,55,.3)}
+  .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+  section{padding:4.5rem 1.25rem}
+  h2{font-size:2.2rem;text-align:center;color:var(--gold);margin-bottom:.5rem}
+  .sub{text-align:center;color:var(--sub);margin-bottom:2.5rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .2s}
+  .card:hover{transform:translateY(-4px)}
+  .card img{width:100%;height:190px;object-fit:cover;background:#1b1b1b}
+  .card .body{padding:1.2rem}
+  .card h3{font-size:1.25rem;margin-bottom:.3rem}
+  .price{color:var(--gold);font-weight:700;margin-top:.7rem;font-size:1.1rem}
+
+  /* ===== BOOKING ===== */
+  .live{display:inline-flex;align-items:center;gap:.5rem;color:var(--sub);font-size:.9rem;margin-bottom:1.2rem}
+  .dot{width:9px;height:9px;border-radius:50%;background:#2ecc71;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .days{display:flex;gap:.6rem;overflow-x:auto;padding-bottom:.8rem;margin-bottom:1.4rem}
+  .day{min-width:86px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.7rem .5rem;text-align:center;cursor:pointer;transition:all .15s;user-select:none}
+  .day small{display:block;color:var(--sub);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+  .day b{font-size:1.25rem;color:var(--text)}
+  .day.active{background:var(--gold);border-color:var(--gold)}
+  .day.active small,.day.active b{color:#161616}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.7rem}
+  .slot{padding:.85rem .5rem;border-radius:8px;text-align:center;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--card);transition:all .15s;user-select:none}
+  .slot small{display:block;font-weight:400;font-size:.7rem;margin-top:.2rem;letter-spacing:.03em}
+  .slot.available{border-color:var(--gold);color:var(--gold)}
+  .slot.available:hover{background:var(--gold);color:#161616}
+  .slot.booked{background:#2a2a2a;color:#777;cursor:not-allowed;border-color:#2a2a2a}
+  .slot.blocked{background:rgba(224,134,42,.14);border-color:var(--amber);color:var(--amber);cursor:not-allowed}
+  .slot.past{opacity:.3;cursor:not-allowed}
+  .legend{display:flex;gap:1.3rem;flex-wrap:wrap;justify-content:center;margin-top:1.4rem;color:var(--sub);font-size:.85rem}
+  .legend span{display:inline-flex;align-items:center;gap:.4rem}
+  .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .ownertoggle{margin-top:2rem;text-align:center}
+  .switch{display:inline-flex;align-items:center;gap:.6rem;color:var(--sub);cursor:pointer;font-size:.9rem;user-select:none}
+  .switch input{accent-color:var(--gold);width:18px;height:18px}
+  .ownerhint{color:var(--amber);font-size:.85rem;margin-top:.5rem;display:none}
+
+  /* ===== FORMS ===== */
+  .form{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
+  .field{display:flex;flex-direction:column;gap:.35rem}
+  .field label{font-size:.85rem;color:var(--sub)}
+  .field input,.field textarea,.field select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.85rem 1rem;color:var(--text);font-size:1rem;font-family:inherit;transition:border .2s}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .note{text-align:center;color:var(--sub);font-size:.85rem;margin-top:.6rem;min-height:1.2em}
+  .note.ok{color:#2ecc71}.note.err{color:var(--red)}
+
+  /* modal */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:200;padding:1rem}
+  .overlay.open{display:flex}
+  .modal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.8rem;max-width:440px;width:100%}
+  .modal h3{color:var(--gold);margin-bottom:.3rem}
+  .modal .when{color:var(--sub);margin-bottom:1.2rem;font-size:.95rem}
+  .close{float:right;background:none;border:none;color:var(--sub);font-size:1.4rem;cursor:pointer}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+  .gitem{aspect-ratio:1;overflow:hidden;border-radius:10px;background:var(--card)}
+  .gitem img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+  .gitem:hover img{transform:scale(1.08)}
+  footer{background:var(--card);border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;color:var(--sub);font-size:.85rem}
+  @media(max-width:768px){.navlinks{display:none}.row2{grid-template-columns:1fr}section{padding:3rem 1rem}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap navrow">
+  <a href="#" class="logo" id="navName">be U. Nail &amp; Bauty Clinic</a>
+  <ul class="navlinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#book">Book</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<section class="hero"><div>
+  <h1 id="heroName">be U. Nail &amp; Bauty Clinic</h1>
+  <p id="heroTag">Hair &amp; Beauty — Kimmage Road Lower, Dublin</p>
+  <a href="#book" class="btn">Book an Appointment</a>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2>Our Services</h2><p class="sub">Cuts, grooming &amp; beauty under one roof</p>
+  <div class="grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600" alt="Hair cut and styling"><div class="body"><h3>Cut &amp; Styling</h3><p>Classic or modern, tailored and finished sharp.</p><div class="price">&euro;25</div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600" alt="Beard trim and grooming"><div class="body"><h3>Beard Trim &amp; Shape</h3><p>Precision shaping with a relaxing finish.</p><div class="price">&euro;15</div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600" alt="Express facial treatment"><div class="body"><h3>Express Facial</h3><p>30-minute refresh for glowing skin.</p><div class="price">&euro;45</div></div></div>
+  </div>
+</div></section>
+
+<!-- ================= BOOKING ================= -->
+<section id="book"><div class="wrap">
+  <h2>Book Online</h2>
+  <p class="sub">Pick a day, pick a free time — we'll confirm by text or call</p>
+  <div style="text-align:center"><span class="live"><span class="dot"></span> Live availability</span></div>
+
+  <div class="days" id="days"></div>
+  <div class="slots" id="slots"></div>
+
+  <div class="legend">
+    <span><span class="sw" style="background:var(--gold)"></span> Available</span>
+    <span><span class="sw" style="background:#555"></span> Booked</span>
+    <span><span class="sw" style="background:var(--amber)"></span> In Chair / Busy</span>
+  </div>
+
+  <div class="ownertoggle">
+    <label class="switch"><input type="checkbox" id="ownerMode"> Owner Mode — tap a slot to mark a walk-in as "In Chair"</label>
+    <p class="ownerhint" id="ownerHint">Owner Mode ON: tap any slot to block/unblock it. This is how you show a customer is in the chair right now.</p>
+  </div>
+</div></section>
+
+<!-- booking modal -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="close" onclick="closeModal()">&times;</button>
+    <h3>Confirm Your Booking</h3>
+    <p class="when" id="modalWhen"></p>
+    <form id="bookForm" class="form">
+      <div class="field"><label>Your name</label><input type="text" id="bName" required placeholder="e.g. Sarah"></div>
+      <div class="row2">
+        <div class="field"><label>Phone</label><input type="tel" id="bPhone" required placeholder="08x xxx xxxx"></div>
+        <div class="field"><label>Email</label><input type="email" id="bEmail" placeholder="you@email.com"></div>
+      </div>
+      <button type="submit" class="btn" style="width:100%">Request Booking</button>
+      <p class="note" id="bookNote"></p>
+    </form>
+  </div>
+</div>
+
+<section id="gallery"><div class="wrap">
+  <h2>Our Work</h2><p class="sub">Fresh cuts, clean fades &amp; studio styling</p>
+  <div class="gallery">
+    <div class="gitem"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400" alt="Salon styling"></div>
+    <div class="gitem"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400" alt="Barber craft"></div>
+    <div class="gitem"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=400" alt="Precision fade"></div>
+    <div class="gitem"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400" alt="Hair treatment"></div>
+  </div>
+</div></section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact"><div class="wrap">
+  <h2>Get In Touch</h2><p class="sub">Questions, gift vouchers, or anything else</p>
+  <form id="contactForm" class="form">
+    <div class="row2">
+      <div class="field"><label>Name</label><input type="text" id="cName" required></div>
+      <div class="field"><label>Phone</label><input type="tel" id="cPhone"></div>
+    </div>
+    <div class="field"><label>Email</label><input type="email" id="cEmail" required></div>
+    <div class="field"><label>Message</label><textarea id="cMsg" rows="4" required></textarea></div>
+    <button type="submit" class="btn" style="width:100%">Send Message</button>
+    <p class="note" id="contactNote"></p>
+  </form>
+  <p style="text-align:center;margin-top:1.5rem;color:var(--sub)">
+    <a href="tel:+353 1 4925187" style="color:var(--gold)">+353 1 4925187</a> &middot;
+    Kimmage Road Lower, Dublin
+  </p>
+</div></section>
+
+<footer>&copy; 2026 be U. Nail &amp; Bauty Clinic &middot; Kimmage Road Lower, Dublin &middot; <span id="ownerFoot"></span></footer>
+
+<script>
+/* ================= CONFIG — personalized per client ================= */
+const CONFIG = {
+  place_id: "osm:node/2988406966",
+  business_name: "be U. Nail \u0026 Bauty Clinic",
+  city: "Dublin",
+  phone: "+353 1 4925187",
+  email: "",
+  openHour: 9,      // first slot
+  closeHour: 18,    // last slot STARTS at closeHour-1 (17:00)
+  daysToShow: 7
+};
+/* EmailJS — fill these to send REAL emails. Leave blank for demo mode. */
+const EMAILJS = { publicKey:"", serviceId:"", templateId:"" };
+
+/* ================= BOOKING ENGINE ================= */
+const S = { AVAILABLE:'available', BOOKED:'booked', BLOCKED:'blocked', PAST:'past' };
+const STORE_KEY = 'bookings:' + (CONFIG.place_id || CONFIG.business_name);
+let store = loadStore();
+let days = [];
+let selectedDay = 0;
+let pendingSlot = null;
+
+function loadStore(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)||'{}'); }catch(e){ return {}; } }
+function saveStore(){ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }
+
+function buildDays(){
+  const now = new Date();
+  days = [];
+  for(let i=0;i<CONFIG.daysToShow;i++){
+    const d = new Date(now); d.setDate(now.getDate()+i);
+    days.push(d);
+  }
+}
+function dkey(d){ return d.toISOString().slice(0,10); }
+function skey(dk,h){ return dk+'_'+String(h).padStart(2,'0'); }
+function hourLabel(h){ const ampm = h>=12?'PM':'AM'; const hh = h%12===0?12:h%12; return hh+':00 '+ampm; }
+function dayLabel(d){ return d.toLocaleDateString('en-IE',{weekday:'short'}); }
+function dayNum(d){ return d.getDate(); }
+
+/* deterministic demo bookings (~30% pre-booked) so it looks alive */
+function seeded(dk,h){ let x=0; const s=dk+'-'+h; for(let i=0;i<s.length;i++) x=(x*31+s.charCodeAt(i))>>>0; return (x%10)<3; }
+
+function slotState(dk,h,d){
+  const k=skey(dk,h);
+  if(store[k]) return store[k];                      // real booking/block
+  const now=new Date();
+  if(d.toDateString()===now.toDateString() && h<=now.getHours()) return S.PAST;
+  if(seeded(dk,h)) return S.BOOKED;                  // demo data
+  return S.AVAILABLE;
+}
+
+function renderDays(){
+  const el=document.getElementById('days'); el.innerHTML='';
+  days.forEach((d,i)=>{
+    const div=document.createElement('div');
+    div.className='day'+(i===selectedDay?' active':'');
+    div.innerHTML='<small>'+dayLabel(d)+'</small><b>'+dayNum(d)+'</b>';
+    div.onclick=()=>{ selectedDay=i; renderDays(); renderSlots(); };
+    el.appendChild(div);
+  });
+}
+
+function renderSlots(){
+  const el=document.getElementById('slots'); el.innerHTML='';
+  const d=days[selectedDay], dk=dkey(d);
+  for(let h=CONFIG.openHour; h<CONFIG.closeHour; h++){
+    const st=slotState(dk,h,d);
+    const div=document.createElement('div');
+    div.className='slot '+st;
+    let tag='';
+    if(st===S.BOOKED) tag='Booked';
+    if(st===S.BLOCKED) tag='In Chair';
+    if(st===S.PAST) tag='Past';
+    div.innerHTML=hourLabel(h)+(tag?'<small>'+tag+'</small>':'<small>Open</small>');
+    div.onclick=()=>handleSlot(dk,h,st,d);
+    el.appendChild(div);
+  }
+}
+
+function handleSlot(dk,h,st,d){
+  const owner=document.getElementById('ownerMode').checked;
+  if(owner){
+    const k=skey(dk,h);
+    if(st===S.BLOCKED){ delete store[k]; }
+    else { store[k]=S.BLOCKED; }
+    saveStore(); renderSlots();
+    return;
+  }
+  if(st!==S.AVAILABLE) return;
+  pendingSlot={dk,h,d};
+  document.getElementById('modalWhen').textContent =
+    d.toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'long'})+' at '+hourLabel(h);
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeModal(){ document.getElementById('overlay').classList.remove('open'); }
+
+document.getElementById('ownerMode').addEventListener('change',e=>{
+  document.getElementById('ownerHint').style.display = e.target.checked?'block':'none';
+  renderSlots();
+});
+
+/* ================= FORM SUBMIT (EmailJS or demo) ================= */
+async function sendEmail(params){
+  if(!EMAILJS.publicKey){ return false; }           // demo mode
+  try{ await emailjs.send(EMAILJS.serviceId, EMAILJS.templateId, params, EMAILJS.publicKey); return true; }
+  catch(e){ console.error(e); return false; }
+}
+
+document.getElementById('bookForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const note=document.getElementById('bookNote');
+  const {dk,h,d}=pendingSlot;
+  const params={ type:'BOOKING', name:document.getElementById('bName').value,
+    phone:document.getElementById('bPhone').value, email:document.getElementById('bEmail').value,
+    when:d.toLocaleDateString()+' '+hourLabel(h), business:CONFIG.business_name };
+  const sent=await sendEmail(params);
+  store[skey(dk,h)]=S.BOOKED; saveStore();
+  note.className='note ok';
+  note.textContent = sent ? 'Request sent — we will confirm shortly.' : 'Booking received (demo mode — connect EmailJS to email the salon).';
+  setTimeout(()=>{ closeModal(); note.textContent=''; document.getElementById('bookForm').reset(); renderSlots(); },1400);
+});
+
+document.getElementById('contactForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const note=document.getElementById('contactNote');
+  const params={ type:'CONTACT', name:document.getElementById('cName').value,
+    phone:document.getElementById('cPhone').value, email:document.getElementById('cEmail').value,
+    message:document.getElementById('cMsg').value, business:CONFIG.business_name };
+  const sent=await sendEmail(params);
+  note.className='note ok';
+  note.textContent = sent ? 'Message sent — thank you.' : 'Message received (demo mode — connect EmailJS to email the salon).';
+  e.target.reset(); setTimeout(()=>note.textContent='',2500);
+});
+
+/* ================= INIT ================= */
+buildDays(); renderDays(); renderSlots();
+</script>
+</body>
+</html>
